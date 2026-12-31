@@ -33,9 +33,9 @@ Browser
 
 | | URL |
 |---|---|
-| **Frontend** | `<frontend-url>` |
-| **Backend API** | `<backend-url>/api/health` |
-| **GitHub** | `<repository-url>` |
+| **Frontend** | `https://tasksmrid-mdc7fxy16-usmaan3.vercel.app/` |
+| **Backend API** | `https://taskboard-api-2glh.onrender.com/api/health` |
+| **GitHub** | `https://github.com/UsmaanMohd/taskGrid.git` |
 
 ## Project layout
 
@@ -161,10 +161,6 @@ Integration tests use the configured database and remove their test users afterw
 - **Backend (Render):** `render.yaml` defines a free Node service that runs migrations before starting.
 
 Set `VITE_API_URL` in Vercel and the backend secrets in Render.
-
-## Loom demonstration
-
-Video: `<loom-url>`
 
 ## Future improvements
 
