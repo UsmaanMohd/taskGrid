@@ -33,10 +33,9 @@ Browser
 
 | | URL |
 |---|---|
-| **Frontend** | `https://tasksmrid-mdc7fxy16-usmaan3.vercel.app/` |
-| **Backend API** | `https://taskboard-api-2glh.onrender.com/api/health` |
-| **GitHub** | `https://github.com/UsmaanMohd/taskGrid.git` |
-
+| **Frontend** | https://tasksmrid.vercel.app |
+| **Backend API** | https://taskboard-api-2glh.onrender.com/api/health |
+| **GitHub** | https://github.com/UsmaanMohd/taskGrid |
 ## Project layout
 
 ```text
