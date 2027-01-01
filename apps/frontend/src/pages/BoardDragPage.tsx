@@ -81,21 +81,17 @@ function asStringArray(value: unknown): string[] {
 function normalizeSummary(raw: BoardSummary | null): NormalizedSummary | null {
   if (!raw) return null;
   const data = raw as unknown as Record<string, unknown>;
-  const metrics =
-    data.metrics && typeof data.metrics === 'object'
-      ? (data.metrics as Record<string, unknown>)
-      : {};
-
+  const progress = raw.progress;
   return {
     overview: typeof data.overview === 'string' ? data.overview : 'Summary generated.',
-    completionRate: Number(metrics.completionRate ?? data.completionRate ?? 0) || 0,
-    totalCards: Number(metrics.totalCards ?? data.totalCards ?? 0) || 0,
-    completedCards: Number(metrics.completedCards ?? data.completedCards ?? 0) || 0,
-    inProgressCards: Number(metrics.inProgressCards ?? data.inProgressCards ?? 0) || 0,
-    pendingCards: Number(metrics.pendingCards ?? data.pendingCards ?? 0) || 0,
+    completionRate: progress.completionPercentage,
+    totalCards: progress.totalTasks,
+    completedCards: progress.completed,
+    inProgressCards: progress.inProgress,
+    pendingCards: progress.pending,
     highPriorityTasks: asStringArray(data.highPriorityTasks),
     overdueTasks: asStringArray(data.overdueTasks),
-    bottlenecks: asStringArray(data.bottlenecks),
+    bottlenecks: raw.bottlenecks.map((item) => `${item.issue}: ${item.evidence}`),
     recommendedActions: asStringArray(data.recommendedActions),
   };
 }
